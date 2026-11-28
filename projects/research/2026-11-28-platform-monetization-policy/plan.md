@@ -1,16 +1,16 @@
 ---
 id: 2026-11-28-platform-monetization-policy
 title: "R1 — Platform monetization & content policy (YouTube Shorts, Facebook Reels) for an Indonesia-based English simulation channel"
-status: in-progress
+status: integrated
 version: 1
 created_on: 2026-11-28
 approved_on: 2026-11-28
 approval_quote: "approve"
 started_on: 2026-11-28
-completed_on:
+completed_on: 2026-11-28
 depth: deep
 platforms: [youtube, facebook]
-report:
+report: output/research-reports/2026-11-28-platform-monetization-policy.md
 ---
 
 # Research plan: R1 — Platform monetization & content policy

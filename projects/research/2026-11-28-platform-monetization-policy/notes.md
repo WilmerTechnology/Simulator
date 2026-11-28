@@ -77,3 +77,13 @@ Working notes. Each claim: source · URL · published/updated · accessed · quo
 YouTube: 1311392, 12504220, 9528076, 14328491, 9269689, 13429240, 10391362, 1709871/14727140 (AdSense payments), blog.youtube 2027 post.
 Meta: Content Monetization pages, Partner Monetization Policies, Content Monetization Policies, Content Distribution Guidelines, Newsroom 2025 unoriginal-content post, Pages vs profiles, Page creation help.
 IRS: US–Indonesia treaty Art. 12 / tax treaty tables. DJP: the two pajak.go.id articles.
+
+## Resumption (2026-11-28, later)
+- Owner chose option 3: continue with domain-restricted official searches (excerpts).
+- Excerpt-level findings were integrated into the report and KB with verification level
+  marked per source in `knowledge/sources.md` ("Read in full" vs "Search excerpt only").
+- Resolved: 2027 YPP thresholds (S002, S003, cross-checked S028); expanded YPP tier & Indonesia (S004);
+  inauthentic/spam (S005, S006); Shorts revenue (S007); made for kids (S008); disclosure (S009);
+  Meta originality (S020–S022); Content Monetization invite-only (S017, S018).
+- Still open: Facebook Content Monetization country list; treaty royalty rate (Art. 13);
+  YouTube Premium share conflict; AdSense IDR table columns.
