@@ -34,3 +34,33 @@ Type: official · industry · technical · creator · community.
 | S027 | Following YouTube, Meta announces crackdown on unoriginal Facebook content | TechCrunch | https://techcrunch.com/2025/07/14/following-youtube-meta-announces-crackdown-on-unoriginal-facebook-content | 2025-07-14 | 2026-11-28 | industry | Dating only |
 | S028 | YouTube hopes stricter ad eligibility requirements will make Shorts revenue "meaningful" | Tubefilter | https://www.tubefilter.com/2026/08/10/youtube-partner-program-ad-eligibility-requirements-shorts/ | 2026-08-10 | 2026-11-28 | industry | Cross-check of 2027 thresholds |
 | S029 | Facebook in-stream ads: Country and language availability | Meta Business Help Center | https://www.facebook.com/business/help/267128784014981 | undated | 2026-11-28 | official | Search excerpt only |
+| S030 | ThreeCanvas component (@remotion/three) | Remotion | https://www.remotion.dev/docs/three-canvas | undated | 2026-11-28 | official | Search excerpt only |
+| S031 | Flickering (parallel rendering, frame independence) | Remotion | https://www.remotion.dev/docs/flickering | undated | 2026-11-28 | official | Search excerpt only |
+| S032 | License & Pricing | Remotion | https://www.remotion.dev/docs/license/pricing | undated | 2026-11-28 | official | Search excerpt only; free for individuals / ≤3 employees |
+| S033 | --gl flag | Remotion | https://www.remotion.dev/docs/gl-options | undated | 2026-11-28 | official | Search excerpt only |
+| S034 | calculateMetadata() | Remotion | https://www.remotion.dev/docs/calculate-metadata | undated | 2026-11-28 | official | Search excerpt only |
+| S035 | defaultProps too big - could not serialize | Remotion | https://www.remotion.dev/docs/troubleshooting/defaultprops-too-big | undated | 2026-11-28 | official | Search excerpt only |
+| S036 | How much does Remotion Lambda cost? | Remotion | https://www.remotion.dev/docs/lambda/cost-example | undated (Remotion 4.0.381 data) | 2026-11-28 | official | Search excerpt only |
+| S037 | Lambda concurrency | Remotion | https://www.remotion.dev/docs/lambda/concurrency | undated | 2026-11-28 | official | Search excerpt only |
+| S038 | npx remotion render | Remotion | https://www.remotion.dev/docs/cli/render | undated | 2026-11-28 | official | Search excerpt only |
+| S039 | <Audio> (@remotion/media) | Remotion | https://www.remotion.dev/docs/media/audio | undated | 2026-11-28 | official | Search excerpt only |
+| S040 | Determinism (JavaScript user guide) | Rapier / Dimforge | https://rapier.rs/docs/user_guides/javascript/determinism/ | undated | 2026-11-28 | official | Search excerpt only |
+| S041 | Announcing the Rapier physics engine | Dimforge blog | https://dimforge.com/blog/2020/08/25/announcing-the-rapier-physics-engine/ | 2020-08-25 | 2026-11-28 | official | Search excerpt only |
+| S042 | Rigid-bodies (JavaScript user guide) | Rapier / Dimforge | https://rapier.rs/docs/user_guides/javascript/rigid_bodies/ | undated | 2026-11-28 | official | Search excerpt only |
+| S043 | Colliders (user guide; combine rules) | Rapier / Dimforge | https://rapier.rs/docs/user_guides/rust/colliders/ | undated | 2026-11-28 | official | Search excerpt only |
+| S044 | Godot Rapier blog / changelog | Godot Rapier project | https://godot.rapier.rs/blog/ | undated | 2026-11-28 | community | Search excerpt only; determinism caveat |
+| S045 | Jolt Physics release notes | Jolt Physics | https://jrouwe.github.io/JoltPhysics/md__docs_2_release_notes.html | undated | 2026-11-28 | technical | Search excerpt only |
+| S046 | Alternatives to ammo.js | PlayCanvas | https://developer.playcanvas.com/user-manual/physics/ammo-alternatives/ | undated | 2026-11-28 | technical | Search excerpt only |
+| S047 | cannon-es vulnerabilities & maintenance | Snyk | https://security.snyk.io/package/npm/cannon-es | undated | 2026-11-28 | industry | Search excerpt only |
+| S048 | 11.1 Rolling Motion — University Physics Vol. 1 | OpenStax | https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion | undated | 2026-11-28 | technical | Search excerpt only |
+| S049 | Rolling friction of a viscous sphere on a hard plane | arXiv | https://arxiv.org/pdf/cond-mat/9802007 | 1998 | 2026-11-28 | technical | Search excerpt only |
+| S050 | Reels Publishing API (video specs) | Meta for Developers | https://developers.facebook.com/documentation/video-api/guides/reels-publishing | undated | 2026-11-28 | official | Search excerpt only |
+| S051 | Reels ad specs (safe zones) | Meta Ads Guide | https://www.facebook.com/business/ads-guide/update/image/instagram-reels | undated | 2026-11-28 | official | Search excerpt only; ads guidance, not organic |
+| S052 | Universal safe zones — YouTube | Google | https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf | undated | 2026-11-28 | official | Search excerpt only |
+| S053 | YouTube recommended upload encoding settings | YouTube Help | https://support.google.com/youtube/answer/1722171 | undated | 2026-11-28 | official | Search excerpt only |
+| S054 | Use music and sound effects from the Audio Library | YouTube Help | https://support.google.com/youtube/answer/3376882 | undated | 2026-11-28 | official | Search excerpt only |
+| S055 | Music eligibility for YouTube Shorts | YouTube Help | https://support.google.com/youtube/answer/13486873 | undated | 2026-11-28 | official | Search excerpt only |
+| S056 | YouTube loudness | Production Advice | https://productionadvice.co.uk/youtube-loudness/ | undated | 2026-11-28 | industry | Search excerpt only; -14 LUFS not officially confirmed |
+| S057 | R3 proof-of-concept measurements | This project (sim/) | branch research/2026-11-28-physics-remotion-production | 2026-11-28 | 2026-11-28 | experiment | Own measurements; machine specs in R3 report §3 |
+| S058 | @dimforge/rapier3d-compat 0.21.0 type definitions | Dimforge (installed npm package) | https://www.npmjs.com/package/@dimforge/rapier3d-compat | 2026-09-25 | 2026-11-28 | technical | Read in full (local) |
+| S059 | npm registry metadata (versions, publish dates) | npm | https://registry.npmjs.org | 2026-11-28 | 2026-11-28 | technical | Read via npm CLI |
