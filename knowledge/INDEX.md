@@ -27,7 +27,7 @@ Read this first before any research or content work.
 ## Planned research sequence
 | ID (when created) | Topic | Status |
 |---|---|---|
-| R1 | Platform monetization & content policy (YouTube Shorts, Facebook Reels) | not started |
+| 2026-11-28-platform-monetization-policy (R1) | Platform monetization & content policy (YouTube Shorts, Facebook Reels) | plan awaiting approval |
 | R2 | Niche, competitor & audience landscape | not started |
 | R3 | Physics, simulation & Remotion production tooling | not started |
 | R4 | Content formats, hooks & retention techniques | not started |
