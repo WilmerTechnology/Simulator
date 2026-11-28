@@ -47,7 +47,7 @@ the date it changed).
 | `data/content-registry.csv` | One row per video: ID, status, paths, publish URLs | `/create-content` onward |
 | `data/competitors.csv` | Dated public observations of competitor channels/videos | `/analyze-competitors` |
 | `data/performance/raw/` | Owner-exported analytics (YouTube Studio, Meta) | owner |
-| `sim/` | Remotion + physics simulation code (built after research R3) | production work |
+| `sim/` | Remotion + Rapier simulation engine (PoC built in R3) | production work |
 | `output/` | **Completed, dated deliverables.** Never edited after delivery — issue a new version instead. | all skills |
 
 Separation rule: `projects/` = drafts in progress · `output/` = finished deliverables ·
@@ -157,22 +157,23 @@ related_research: [2026-11-28-platform-monetization]
 
 ---
 
-## 7. Production stack (Remotion) — working assumptions
+## 7. Production stack (Remotion) — verified in R3 (2026-11-28)
 
-These are design assumptions to be **verified in research R3 (physics & production tooling)**
-before they move into `knowledge/production-guidelines/`:
+Details and sources: `knowledge/production-guidelines/remotion-pipeline.md`,
+`knowledge/physics-and-simulation/`, research report
+`output/research-reports/2026-11-28-physics-remotion-production.md`.
 
-- [INTERP] Remotion renders frames independently and may render them in parallel and out
-  of order, so a physics engine cannot simply be stepped live during rendering. The planned
-  approach: run the simulation ahead of time with a fixed timestep and a seeded RNG,
-  store per-frame state ("bake"), and have each Remotion frame look up the stored state.
-- [INTERP] Same seed + same parameters must always produce the same race (deterministic),
-  so races are reproducible, reviewable and can be searched for good outcomes.
-- [REC] Vertical 9:16 output (1080×1920) as the default composition.
-- Candidate libraries (to evaluate in R3): three.js / @remotion/three, a JS physics engine
-  (e.g. Rapier, cannon-es), seeded PRNG.
-
----
+- **Bake → render.** Remotion renders frames in parallel with no shared state or order, so
+  physics is simulated first (Rapier, 120 Hz fixed step, seeded mulberry32 PRNG), stored per
+  frame in a bake file, and every rendered frame is a pure function of `useCurrentFrame()`.
+- **Engine:** Rapier (`@dimforge/rapier3d-compat`). Determinism verified across runs and
+  Node vs Chromium; not yet across machines — the stored bake is the source of truth.
+- **Defaults:** arcade preset (gravity ×1.6), 1080×1920, 30 fps, H.264, original synthesized
+  SFX, seed search on every video, seeded on-screen start-slot draw for roster/team races.
+- **Code:** `sim/` (see `sim/README.md`). Pin exact package versions; all `@remotion/*` share
+  one version. Remotion licence is free for individuals / ≤3-person companies.
+- **Renders:** `--gl=angle` with a GPU, `--gl=swangle` without (cloud session: ~34 s for a
+  9 s 1080×1920 race on 4 vCPU).
 
 ## 8. Operating rules (non-negotiable)
 

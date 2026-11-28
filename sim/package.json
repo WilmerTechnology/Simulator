@@ -1,0 +1,29 @@
+{
+  "name": "ball-sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic 3D ball-race simulation baked with Rapier and rendered with Remotion",
+  "type": "module",
+  "scripts": {
+    "bake": "node scripts/bake.mjs",
+    "seeds": "node scripts/seed-search.mjs",
+    "verify": "node scripts/verify-determinism.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BallRace out/race.mp4"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3"
+  }
+}

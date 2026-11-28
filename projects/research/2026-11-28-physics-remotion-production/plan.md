@@ -1,16 +1,16 @@
 ---
 id: 2026-11-28-physics-remotion-production
 title: "R3 — Physics, simulation & Remotion production tooling (incl. proof-of-concept)"
-status: awaiting-approval
+status: integrated
 version: 1
 created_on: 2026-11-28
-approved_on:
-approval_quote:
-started_on:
-completed_on:
+approved_on: 2026-11-28
+approval_quote: "Approve — start R3"
+started_on: 2026-11-28
+completed_on: 2026-11-28
 depth: deep
 platforms: [youtube, facebook]
-report:
+report: output/research-reports/2026-11-28-physics-remotion-production.md
 ---
 
 # Research plan: R3 — Physics, simulation & Remotion production tooling
