@@ -35,5 +35,5 @@ Read this first before any research or content work.
 |---|---|---|
 | 2026-11-28-platform-monetization-policy (R1) | Platform monetization & content policy (YouTube Shorts, Facebook Reels) | integrated (2026-11-28) |
 | R2 | Niche, competitor & audience landscape | not started |
-| R3 | Physics, simulation & Remotion production tooling | not started |
+| 2026-11-28-physics-remotion-production (R3) | Physics, simulation & Remotion production tooling | plan awaiting approval |
 | R4 | Content formats, hooks & retention techniques | not started |

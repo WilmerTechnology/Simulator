@@ -23,7 +23,7 @@ revenue. Monetization is a long-term objective, never a promised outcome.
 | Channel status | **Starting from zero** on YouTube and Facebook | 2026-11-28 |
 | Git workflow | Feature branch + **pull request** for every change set; never push to `main` directly | 2026-11-28 |
 | Data access | No API keys yet. Public data is recorded manually with dates. A YouTube Data API key may be added later. | 2026-11-28 |
-| Creator country | _Unknown — ask during R1 (affects monetization eligibility)_ | — |
+| Creator country | **Indonesia** (payouts and tax residence; see knowledge/monetization/) | 2026-11-28 |
 
 When the owner changes a decision, update this table (keep the old row struck through with
 the date it changed).
