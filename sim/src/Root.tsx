@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, staticFile } from "remotion";
 import { BallRace, type Bake } from "./BallRace";
 import { RaceV2, type BakeV2 } from "./v2/RaceV2";
+import { RaceV3, type BakeV3 } from "./v3/RaceV3";
 
 // Output frame -> simulation frame. Slow-motion = repeating sim frames (pure, deterministic).
 const buildTimeMap = (b: BakeV2) => {
@@ -50,6 +51,22 @@ export const RemotionRoot: React.FC = () => (
         const bake = (await res.json()) as BakeV2;
         const timeMap = buildTimeMap(bake);
         return { durationInFrames: timeMap.length, fps: bake.fps, props: { bake, timeMap } };
+      }}
+    />
+    {/* v3: country race — no text, one continuous pack camera, long course — 9:16 */}
+    <Composition
+      id="RaceV3"
+      component={RaceV3}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={900}
+      defaultProps={{ bake: null as BakeV3 | null }}
+      calculateMetadata={async () => {
+        const res = await fetch(staticFile("race-v3.json"));
+        const bake = (await res.json()) as BakeV3;
+        const last = bake.finish[bake.finish.length - 1]?.frame ?? bake.frameCount - 1;
+        return { durationInFrames: Math.min(bake.frameCount, last + 60), fps: bake.fps, props: { bake } };
       }}
     />
   </>

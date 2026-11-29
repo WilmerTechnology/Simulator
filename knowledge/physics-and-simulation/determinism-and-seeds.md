@@ -36,6 +36,15 @@ related_research: [2026-11-28-physics-remotion-production]
 - [HYPOTHESIS] H003 (close finishes / late lead changes improve retention) — now testable:
   publish selected vs. median-score seeds and compare retention.
 
+## Stalls and the anti-stall nudge (v3, 2026-11-29) [S057]
+- [FACT][S057] On a long 5-section course with drag (linear damping 0.7), balls stalled
+  dead-centre against round pegs and jammed in dense peg rows: only 50% of seeds finished
+  with all 12 balls; thinner pegs (r 0.15) and gaps ≥ 2× ball diameter raised it to 72%.
+- [FACT][S057] A deterministic anti-stall nudge (ball with < 5 cm progress in 1.5 s gets a
+  small sideways impulse, direction from the seeded PRNG) → 100% of 80 seeds finished.
+- [REC] Prefer seeds with **zero nudges** (seed search penalises them) so no visible push
+  appears in published videos; fix geometry where nudges cluster.
+
 ## Fairness & honesty
 - [FACT][S057] With a fixed start grid, back-row slots won **153 of 200** races (76%); one
   front slot won 2. Start position dominates outcomes.
