@@ -33,9 +33,9 @@ npx remotion render src/index.ts RaceV2 out/race-v2.mp4 --gl=swangle   # no GPU
 ```
 Try other races: `node scripts/v2-tools.mjs search 150 1` then `node scripts/v2-tools.mjs bake <seed>`.
 
-## v3 country race (no text, one camera, ~39 s, 9:16)
-12 physically identical balls with national flags (drawn in code), random start slots, 5-section
-course. `public/race-v3.json` (seed 31) is committed.
+## v3 country race (no text, one camera, ~2:00, 9:16)
+12 physically identical balls with national flags (drawn in code), random start slots, long
+course (24 sections, generated). `public/race-v3.json` (seed 49, 2:00.7) is committed.
 ```bash
 npx remotion render src/index.ts RaceV3 out/country-race.mp4 --gl=angle     # or --gl=swangle
 ```

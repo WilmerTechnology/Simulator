@@ -16,7 +16,9 @@ if (cmd === "search") {
     if (r.score.allFinished) ok++;
     const w = r.countries[r.finish[0]?.ball]?.id ?? "-";
     wins[w] = (wins[w] ?? 0) + 1;
-    rows.push({ seed: s, ...r.score, nudges: r.nudges.length, winner: w, pick: r.score.total - 3 * r.nudges.length });
+    const video = r.score.lastSeconds === null ? null : +(2 + r.score.lastSeconds + 2).toFixed(1);
+    const lenPenalty = video === null ? 50 : Math.abs(video - 120) / 2;
+    rows.push({ seed: s, leadChanges: r.score.leadChanges, margin: r.score.marginFrames, winnerS: +(r.score.raceSeconds ?? 0).toFixed(1), videoS: video, nudges: r.nudges.length, winner: w, pick: +(r.score.total - 3 * r.nudges.length - lenPenalty).toFixed(1) });
   }
   rows.sort((x, y) => y.pick - x.pick);
   console.table(rows.slice(0, 10));

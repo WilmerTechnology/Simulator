@@ -10,7 +10,7 @@ export const FPS = 30;
 export const STEPS_PER_FRAME = PHYSICS_HZ / FPS;
 export const HOLD_FRAMES = 60; // gate holds the balls for 2 s, no countdown
 export const GATE_OPEN_FRAMES = 8;
-export const MAX_SECONDS = 120;
+export const MAX_SECONDS = 200;
 
 // Countries: id = ISO-like code used by the renderer to draw the flag. All balls are identical.
 export const COUNTRIES = [
@@ -24,7 +24,7 @@ export const BALL = { r: 0.4, density: 1.2, rest: 0.45, fric: 0.35, angDamp: 0.1
 const C = 0.9510565163, S = 0.3090169944, QH = 0.156434465, QW = 0.9876883406; // 18 degrees
 const HW = 4;
 const SEG_L = 26;
-const N_SEGS = 5;
+export const N_SEGS = 24; // ~2-minute video (measured: ~4.4 s per section)
 
 const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
 const mul = (a, k) => ({ x: a.x * k, y: a.y * k, z: a.z * k });
@@ -32,57 +32,77 @@ const r4 = (v) => Math.round(v * 10000) / 10000;
 const U = { x: 0, y: -S, z: C }, N = { x: 0, y: C, z: S }, Q = { x: QH, y: 0, z: 0, w: QW };
 export const P = (O, x, h, s) => add(add(add(O, { x, y: 0, z: 0 }), mul(N, h)), mul(U, s));
 
-export function buildCourse() {
+// Section types cycle through the middle of the course; each repeat is mirrored / shifted so
+// consecutive cycles don't look identical. Gaps stay >= 2x ball diameter (stall findings).
+const MIDDLE = ["spinners", "densePegs", "sweepers", "openPegs"];
+
+export function buildCourse(nSegs = N_SEGS) {
   const origins = [{ x: 0, y: 0, z: 0 }];
-  for (let i = 1; i < N_SEGS; i++) origins.push(add(P(origins[i - 1], 0, 0, SEG_L), { x: 0, y: -2.6, z: 1.2 }));
-  const statics = [];
+  for (let i = 1; i < nSegs; i++) origins.push(add(P(origins[i - 1], 0, 0, SEG_L), { x: 0, y: -2.6, z: 1.2 }));
+  const statics = [], spinners = [], sweepers = [], types = [];
   const box = (kind, pos, half, rot = Q, extra = {}) => statics.push({ shape: "box", kind, pos, half, rot, ...extra });
   const cyl = (kind, pos, halfHeight, radius) => statics.push({ shape: "cyl", kind, pos, halfHeight, radius, rot: Q });
 
   origins.forEach((O, i) => {
-    box("floor", P(O, 0, -0.25, SEG_L / 2 - 0.15), { x: HW + 0.4, y: 0.25, z: SEG_L / 2 + 0.45 }, Q, { section: i });
+    box("floor", P(O, 0, -0.25, SEG_L / 2 - 0.15), { x: HW + 0.4, y: 0.25, z: SEG_L / 2 + 0.45 }, Q, { section: i % 2 });
     for (const side of [-1, 1]) box("wall", P(O, side * (HW + 0.2), 1.4, SEG_L / 2), { x: 0.2, y: 1.65, z: SEG_L / 2 + 0.3 });
     if (i > 0) {
-      // side walls across the drop so nothing escapes while airborne
       const E = P(origins[i - 1], 0, 0, SEG_L);
       for (const side of [-1, 1]) box("wall", { x: side * (HW + 0.2), y: (E.y + O.y) / 2 + 1.2, z: (E.z + O.z) / 2 + 1.5 }, { x: 0.2, y: 3.2, z: 3.2 }, { x: 0, y: 0, z: 0, w: 1 });
     }
+    if (i === 0) {
+      types.push("start");
+      box("wall", P(O, 0, 1.4, -0.45), { x: HW + 0.4, y: 1.65, z: 0.2 }); // pen back wall
+      for (let row = 0; row < 6; row++) for (const x of row % 2 === 0 ? [-2, 0, 2] : [-1, 1]) cyl("peg", P(O, x, 0.7, 10 + row * 2.6), 0.7, 0.15);
+      return;
+    }
+    if (i === nSegs - 1) {
+      types.push("finish");
+      box("divider", P(O, 0, 0.5, 10), { x: 0.15, y: 0.5, z: 4 });
+      for (const x of [-2, 0, 2]) cyl("peg", P(O, x, 0.7, 17), 0.7, 0.15);
+      return;
+    }
+    const cycle = Math.floor((i - 1) / MIDDLE.length);
+    const type = MIDDLE[(i - 1) % MIDDLE.length];
+    const m = cycle % 2 === 0 ? 1 : -1; // mirror every other cycle
+    const ds = (cycle % 3) * 0.8; // shift obstacles along the slope per cycle
+    types.push(type);
+    if (type === "spinners") {
+      spinners.push({ seg: i, s: 7 + ds, x: -1.4 * m, halfLength: 1.4, w: 2.0 * m });
+      spinners.push({ seg: i, s: 13.5 + ds, x: 1.4 * m, halfLength: 1.4, w: -2.0 * m });
+      for (const x of [-1.8, 1.8]) cyl("bumper", P(O, x, 0.6, 20 + ds), 0.6, 0.35);
+    } else if (type === "densePegs") {
+      for (let row = 0; row < 8; row++) for (const x of row % 2 === 0 ? [-2.4, 0, 2.4] : [-1.2, 1.2]) cyl("peg", P(O, x * m, 0.7, 5 + ds + row * 2.2), 0.7, 0.15);
+    } else if (type === "sweepers") {
+      sweepers.push({ seg: i, s: 7 + ds, amp: 2.6, periodSteps: 336 - cycle * 24, phase: 0 });
+      sweepers.push({ seg: i, s: 15 + ds, amp: 2.6, periodSteps: 336 - cycle * 24, phase: 168 });
+      for (const x of [-2, 2]) cyl("bumper", P(O, x, 0.6, 22), 0.6, 0.4);
+    } else {
+      // open pegs: sparse diagonal line of posts that funnels balls across the lane
+      for (let k = 0; k < 5; k++) cyl("peg", P(O, m * (-2.4 + k * 1.2), 0.7, 6 + ds + k * 3), 0.7, 0.15);
+      for (const x of [-1.6, 1.6]) cyl("bumper", P(O, x, 0.6, 21), 0.6, 0.35);
+    }
   });
-  const [o0, o1, o2, o3, o4] = origins;
-  box("wall", P(o0, 0, 1.4, -0.45), { x: HW + 0.4, y: 1.65, z: 0.2 }); // pen back wall
-  // section 0: peg forest
-  // gaps >= 2x ball diameter everywhere (dead-centre stalls and jams were the main failure in testing)
-  for (let row = 0; row < 6; row++) for (const x of row % 2 === 0 ? [-2, 0, 2] : [-1, 1]) cyl("peg", P(o0, x, 0.7, 10 + row * 2.6), 0.7, 0.15);
-  // section 1: two spinners, then bumpers
-  for (const x of [-1.8, 1.8]) cyl("bumper", P(o1, x, 0.6, 20), 0.6, 0.35);
-  // section 2: dense staggered pegs
-  for (let row = 0; row < 8; row++) for (const x of row % 2 === 0 ? [-2.4, 0, 2.4] : [-1.2, 1.2]) cyl("peg", P(o2, x, 0.7, 5 + row * 2.2), 0.7, 0.15);
-  // section 3: two sweepers (kinematic, added in simulate) + bumper pair
-  for (const x of [-2, 2]) cyl("bumper", P(o3, x, 0.6, 22), 0.6, 0.4);
-  // section 4: split lanes, lane bumpers, final pegs, finish
-  box("divider", P(o4, 0, 0.5, 10), { x: 0.15, y: 0.5, z: 4 });
-  for (const x of [-2, 0, 2]) cyl("peg", P(o4, x, 0.7, 17), 0.7, 0.15);
   // run-out
-  const E = P(o4, 0, 0, SEG_L);
+  const E = P(origins[nSegs - 1], 0, 0, SEG_L);
   const runY = E.y - 0.6;
-  box("floor", { x: 0, y: runY - 0.25, z: E.z + 8 }, { x: HW + 0.4, y: 0.25, z: 8.6 }, { x: 0, y: 0, z: 0, w: 1 }, { section: 5 });
+  box("floor", { x: 0, y: runY - 0.25, z: E.z + 8 }, { x: HW + 0.4, y: 0.25, z: 8.6 }, { x: 0, y: 0, z: 0, w: 1 }, { section: 2 });
   for (const side of [-1, 1]) box("wall", { x: side * (HW + 0.2), y: runY + 1.6, z: E.z + 8 }, { x: 0.2, y: 1.9, z: 8.6 }, { x: 0, y: 0, z: 0, w: 1 });
   box("wall", { x: 0, y: runY + 1.6, z: E.z + 16.6 }, { x: HW + 0.4, y: 1.9, z: 0.2 }, { x: 0, y: 0, z: 0, w: 1 });
 
   return {
-    origins, statics, segL: SEG_L, total: N_SEGS * SEG_L, end: E,
-    finishS: 23, finishProgress: (N_SEGS - 1) * SEG_L + 23,
+    origins, statics, types, segL: SEG_L, total: nSegs * SEG_L, end: E,
+    finishS: 23, finishProgress: (nSegs - 1) * SEG_L + 23,
     u: U, n: N, q: Q,
     gate: { s: 4.2, half: { x: HW, y: 0.6, z: 0.12 } },
-    spinners: [{ seg: 1, s: 7, x: -1.4, halfLength: 1.4, w: 2.0 }, { seg: 1, s: 13.5, x: 1.4, halfLength: 1.4, w: -2.0 }],
-    sweepers: [{ seg: 3, s: 7, amp: 2.6, periodSteps: 336, phase: 0 }, { seg: 3, s: 15, amp: 2.6, periodSteps: 336, phase: 168 }],
+    spinners, sweepers,
     sweeperHalf: { x: 0.25, y: 0.5, z: 1.4 },
     slots: { xs: [-2.4, -0.8, 0.8, 2.4], ss: [3.3, 2.2, 1.1] },
   };
 }
 
 export function progressOf(c, p) {
-  for (let i = N_SEGS - 1; i >= 0; i--) {
+  for (let i = c.origins.length - 1; i >= 0; i--) {
     const O = c.origins[i];
     const rel = { x: p.x - O.x, y: p.y - O.y, z: p.z - O.z };
     const s = rel.y * U.y + rel.z * U.z, h = rel.y * N.y + rel.z * N.z;
@@ -92,10 +112,10 @@ export function progressOf(c, p) {
   return null;
 }
 
-export async function simulateV3({ seed, record = true, digest = null }) {
+export async function simulateV3({ seed, record = true, digest = null, nSegs = N_SEGS }) {
   await initRapier();
   const rand = mulberry32(seed);
-  const c = buildCourse();
+  const c = buildCourse(nSegs);
   const world = new RAPIER.World({ x: 0, y: -1.6 * 9.81, z: 0 });
   world.timestep = 1 / PHYSICS_HZ;
   const events = new RAPIER.EventQueue(true);
@@ -196,7 +216,7 @@ export async function simulateV3({ seed, record = true, digest = null }) {
   const bake = {
     version: 3, seed, fps: FPS, holdFrames: HOLD_FRAMES, frameCount: progress.length,
     countries: COUNTRIES, ball: BALL, slotOf,
-    course: { origins: c.origins, statics: c.statics, segL: c.segL, total: c.total, end: c.end, finishS: c.finishS, finishProgress: c.finishProgress,
+    course: { origins: c.origins, types: c.types, statics: c.statics, segL: c.segL, total: c.total, end: c.end, finishS: c.finishS, finishProgress: c.finishProgress,
       u: c.u, n: c.n, q: c.q, gate: c.gate, spinners: c.spinners, sweepers: c.sweepers, sweeperHalf: c.sweeperHalf },
     finish, nudges, progress, frames, kin, contactEvents: thin(contactEvents), snapshotHash,
   };
