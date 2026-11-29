@@ -17,8 +17,9 @@ export type BakeV3 = {
   course: {
     origins: V3[]; statics: Static[]; segL: number; end: V3; finishS: number; finishProgress: number;
     u: V3; n: V3; q: Q; gate: { half: V3 }; spinners: { seg: number; s: number; x: number; halfLength: number }[];
-    sweeperHalf: V3;
+    sweeperHalf: V3; sweepers?: { seg: number }[];
   };
+  meta?: { id?: string; title?: string; theme?: string };
   finish: { ball: number; frame: number }[];
   progress: number[][]; frames: number[][]; kin: number[][];
   contactEvents: { f: number; ball: number; mag: number; pair: boolean }[];
@@ -79,6 +80,7 @@ const Lighting: React.FC<{ b: BakeV3; f: number }> = ({ b, f }) => {
     pm.dispose();
   }, [gl, scene]);
   const target = cameraAt(b, f).focus;
+  const th = themeOf(b);
   useLayoutEffect(() => {
     const l = key.current; if (!l) return;
     l.position.copy(target.clone().add(new THREE.Vector3(6, 16, -4)));
@@ -89,16 +91,27 @@ const Lighting: React.FC<{ b: BakeV3; f: number }> = ({ b, f }) => {
   });
   return (
     <>
-      <hemisphereLight args={["#dcecff", "#8a7a66", 0.75]} />
-      <directionalLight ref={key} castShadow intensity={2.2} color="#fff3e0" shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} />
+      <hemisphereLight args={th.hemi} />
+      <directionalLight ref={key} castShadow intensity={th.keyI} color={th.key} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} />
       <directionalLight position={[-12, 10, -20]} intensity={0.5} color="#bcd4ff" />
-      <fog attach="fog" args={["#dbe9f7", 40, 110]} />
+      <fog attach="fog" args={[th.fog, 40, 110]} />
     </>
   );
 };
 
-const FLOOR = ["#cdb894", "#b9c6d4", "#cdb894", "#b9c6d4", "#cdb894", "#d9d4ca"]; // warm wood / cool slate alternating
-const StaticMesh: React.FC<{ s: Static }> = ({ s }) => {
+type Theme = { floor: [string, string, string]; peg: string; bumper: string; spinner: string; sweeper: string; gate: string; divider: string;
+  sky: [string, string, string]; fog: string; hemi: [string, string, number]; key: string; keyI: number };
+const THEMES: Record<string, Theme> = {
+  classic: { floor: ["#cdb894", "#b9c6d4", "#d9d4ca"], peg: "#c7ccd4", bumper: "#d94b3b", spinner: "#e07a2f", sweeper: "#3d7bd9", gate: "#e8c547", divider: "#ffffff", sky: ["#6fb2ff", "#b9dcff", "#eef6ff"], fog: "#dbe9f7", hemi: ["#dcecff", "#8a7a66", 0.75], key: "#fff3e0", keyI: 2.2 },
+  alpine: { floor: ["#e9eef5", "#d3deea", "#f4f6f9"], peg: "#9aa7b8", bumper: "#d23c3c", spinner: "#e4572e", sweeper: "#2f6fd6", gate: "#f0c419", divider: "#ffffff", sky: ["#5aa2f0", "#bcdcff", "#f2f8ff"], fog: "#e6f0fb", hemi: ["#e8f2ff", "#7c8796", 0.75], key: "#ffffff", keyI: 2.1 },
+  snow: { floor: ["#f5f7fa", "#e1e8f0", "#f8fafc"], peg: "#8fa3ba", bumper: "#1d4e89", spinner: "#c0392b", sweeper: "#2e86ab", gate: "#f4d35e", divider: "#ffffff", sky: ["#3f6fa6", "#9fbfe0", "#eaf2fb"], fog: "#dfe9f4", hemi: ["#eef4ff", "#6d7c8f", 0.8], key: "#eef4ff", keyI: 1.9 },
+  savanna: { floor: ["#d9b98a", "#c99f6b", "#e3cfa8"], peg: "#8b6b4a", bumper: "#c8553d", spinner: "#e0a030", sweeper: "#6b8f3a", gate: "#f2d06b", divider: "#fff3df", sky: ["#f2a65a", "#f7d9a6", "#fff3df"], fog: "#f6e2c2", hemi: ["#ffe9c7", "#8a6a4a", 0.85], key: "#ffd9a0", keyI: 2.3 },
+  sunset: { floor: ["#e8c8b8", "#c9b6d6", "#efd9cc"], peg: "#9d8cab", bumper: "#e05d6f", spinner: "#ff9f1c", sweeper: "#5b3f8c", gate: "#ffd166", divider: "#ffffff", sky: ["#5b3f8c", "#e0789a", "#ffd2a1"], fog: "#f2c6b0", hemi: ["#ffd6c2", "#4a3a5a", 0.7], key: "#ffb77a", keyI: 2.4 },
+  meadow: { floor: ["#cfe3b4", "#b9d3a0", "#e2efd2"], peg: "#8d99ae", bumper: "#e76f51", spinner: "#f4a261", sweeper: "#2a9d8f", gate: "#e9c46a", divider: "#ffffff", sky: ["#59b7ff", "#bfe6ff", "#f1fbff"], fog: "#e3f2e9", hemi: ["#eaf7ff", "#6f8a5a", 0.8], key: "#fff6e0", keyI: 2.2 },
+  slate: { floor: ["#c7ccd4", "#aeb6c2", "#d5d9df"], peg: "#7d8796", bumper: "#ffb703", spinner: "#fb8500", sweeper: "#219ebc", gate: "#ffd166", divider: "#edf2f4", sky: ["#2e3a4f", "#6c7a93", "#c3cbd8"], fog: "#9aa6b8", hemi: ["#d6deea", "#3d4656", 0.8], key: "#fff1dc", keyI: 2.5 },
+};
+const themeOf = (b: BakeV3): Theme => THEMES[b.meta?.theme ?? "classic"] ?? THEMES.classic;
+const StaticMesh: React.FC<{ s: Static; th: Theme }> = ({ s, th }) => {
   const quat = new THREE.Quaternion(s.rot.x, s.rot.y, s.rot.z, s.rot.w);
   const pos: [number, number, number] = [s.pos.x, s.pos.y, s.pos.z];
   if (s.shape === "cyl") {
@@ -106,39 +119,42 @@ const StaticMesh: React.FC<{ s: Static }> = ({ s }) => {
     return (
       <mesh position={pos} quaternion={quat} castShadow receiveShadow>
         <cylinderGeometry args={[s.radius!, s.radius!, s.halfHeight! * 2, 24]} />
-        <meshStandardMaterial color={bumper ? "#d94b3b" : "#c7ccd4"} metalness={bumper ? 0.1 : 0.6} roughness={0.35} />
+        <meshStandardMaterial color={bumper ? th.bumper : th.peg} metalness={bumper ? 0.1 : 0.6} roughness={0.35} />
       </mesh>
     );
   }
   const h = s.half!;
   const geo = <boxGeometry args={[h.x * 2, h.y * 2, h.z * 2]} />;
   if (s.kind === "wall") return <mesh position={pos} quaternion={quat}>{geo}<meshPhysicalMaterial color="#cfe6ff" transparent opacity={0.18} roughness={0.05} clearcoat={1} depthWrite={false} /></mesh>;
-  if (s.kind === "divider") return <mesh position={pos} quaternion={quat} castShadow receiveShadow>{geo}<meshStandardMaterial color="#ffffff" roughness={0.4} /></mesh>;
-  return <mesh position={pos} quaternion={quat} receiveShadow>{geo}<meshStandardMaterial color={FLOOR[s.section ?? 5]} roughness={0.6} /></mesh>;
+  if (s.kind === "divider") return <mesh position={pos} quaternion={quat} castShadow receiveShadow>{geo}<meshStandardMaterial color={th.divider} roughness={0.4} /></mesh>;
+  return <mesh position={pos} quaternion={quat} receiveShadow>{geo}<meshStandardMaterial color={th.floor[Math.min(s.section ?? 2, 2)]} roughness={0.6} /></mesh>;
 };
 
 const Course: React.FC<{ b: BakeV3; f: number }> = ({ b, f }) => {
   const k = b.kin[clampF(b, f)];
   const q = new THREE.Quaternion(b.course.q.x, b.course.q.y, b.course.q.z, b.course.q.w);
-  const statics = useMemo(() => b.course.statics.map((s, i) => <StaticMesh key={i} s={s} />), [b]);
+  const th = themeOf(b);
+  const statics = useMemo(() => b.course.statics.map((s, i) => <StaticMesh key={i} s={s} th={th} />), [b, th]);
+  const nSpin = b.course.spinners.length;
+  const nSweep = b.course.sweepers?.length ?? 2;
   const last = b.course.origins.length - 1;
   return (
     <group>
       {statics}
       <mesh position={[k[0], k[1], k[2]]} quaternion={q} castShadow>
         <boxGeometry args={[b.course.gate.half.x * 2, b.course.gate.half.y * 2, b.course.gate.half.z * 2]} />
-        <meshStandardMaterial color="#e8c547" roughness={0.45} />
+        <meshStandardMaterial color={th.gate} roughness={0.45} />
       </mesh>
       {b.course.spinners.map((sp, i) => (
         <mesh key={i} position={P(b, sp.seg, sp.x, 0.4, sp.s).toArray()} quaternion={new THREE.Quaternion(k[3 + i * 4], k[4 + i * 4], k[5 + i * 4], k[6 + i * 4])} castShadow>
           <boxGeometry args={[sp.halfLength * 2, 0.7, 0.36]} />
-          <meshStandardMaterial color="#e07a2f" roughness={0.4} metalness={0.2} />
+          <meshStandardMaterial color={th.spinner} roughness={0.4} metalness={0.2} />
         </mesh>
       ))}
-      {[0, 1].map((i) => (
-        <mesh key={`sw${i}`} position={[k[11 + i * 3], k[12 + i * 3], k[13 + i * 3]]} quaternion={q} castShadow>
+      {Array.from({ length: nSweep }, (_, i) => 3 + nSpin * 4 + i * 3).map((o, i) => (
+        <mesh key={`sw${i}`} position={[k[o], k[o + 1], k[o + 2]]} quaternion={q} castShadow>
           <boxGeometry args={[b.course.sweeperHalf.x * 2, b.course.sweeperHalf.y * 2, b.course.sweeperHalf.z * 2]} />
-          <meshStandardMaterial color="#3d7bd9" roughness={0.4} />
+          <meshStandardMaterial color={th.sweeper} roughness={0.4} />
         </mesh>
       ))}
       {Array.from({ length: 16 }, (_, i) => (
@@ -184,12 +200,12 @@ const Sounds: React.FC<{ b: BakeV3 }> = ({ b }) => {
   );
 };
 
-export const RaceV3: React.FC<{ bake: BakeV3 | null }> = ({ bake: b }) => {
+export const RaceV3: React.FC<{ bake: BakeV3 | null; episode?: string }> = ({ bake: b }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   if (!b) return <AbsoluteFill style={{ background: "#111" }} />;
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, #6fb2ff 0%, #b9dcff 50%, #eef6ff 100%)" }}>
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${themeOf(b).sky[0]} 0%, ${themeOf(b).sky[1]} 50%, ${themeOf(b).sky[2]} 100%)` }}>
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: 52, near: 0.1, far: 250 }}>
         <Lighting b={b} f={f} />
         <CameraRig b={b} f={f} />

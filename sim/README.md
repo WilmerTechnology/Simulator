@@ -42,6 +42,17 @@ npx remotion render src/index.ts RaceV3 out/country-race.mp4 --gl=angle     # or
 Other races: `node scripts/v3-tools.mjs search 200 1` (prefers seeds with 0 nudges) then
 `node scripts/v3-tools.mjs bake <seed>`.
 
+## Episodes (country-race factory)
+Each episode has its own countries, course recipe, colour theme and length (see `scripts/episodes.mjs`).
+Baked races are committed in `public/episodes/`.
+```bash
+node scripts/episodes.mjs list                 # show episodes
+node scripts/render-episodes.mjs               # render all to out/episodes/ (skips existing)
+node scripts/render-episodes.mjs E01 E04       # only some
+node scripts/render-episodes.mjs --gl=swangle  # no GPU
+node scripts/episodes.mjs make E09 30          # bake a new episode after adding it to EPISODES
+```
+
 ## Benchmark on your PC (please report back)
 ```bash
 node scripts/verify-determinism.mjs 33   # compare the hash with the one in the R3 report
