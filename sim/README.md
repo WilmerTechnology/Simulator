@@ -22,6 +22,17 @@ npx remotion render src/index.ts BallRace out/race.mp4 --gl=angle   # GPU; use -
 In containers without Remotion's own browser, add
 `--browser-executable=<path to chrome-headless-shell>`.
 
+## v2 race: start gate, countdown, 8 ball types, multi-camera (9:16)
+`public/race-v2.json` (seed 60) is committed, so your render uses exactly the race we selected,
+even if your PC's physics would differ slightly.
+```bash
+npm install
+npx remotion studio src/index.ts                     # preview, pick composition "RaceV2"
+npx remotion render src/index.ts RaceV2 out/race-v2.mp4 --gl=angle     # GPU
+npx remotion render src/index.ts RaceV2 out/race-v2.mp4 --gl=swangle   # no GPU
+```
+Try other races: `node scripts/v2-tools.mjs search 150 1` then `node scripts/v2-tools.mjs bake <seed>`.
+
 ## Benchmark on your PC (please report back)
 ```bash
 node scripts/verify-determinism.mjs 33   # compare the hash with the one in the R3 report
