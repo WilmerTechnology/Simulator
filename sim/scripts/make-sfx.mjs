@@ -33,4 +33,9 @@ writeFileSync("public/sfx/tick.wav", wav(tone({ seconds: 0.12, freqs: [[1850, 0.
 writeFileSync("public/sfx/clack.wav", wav(tone({ seconds: 0.16, freqs: [[900, 0.5], [1320, 0.3]], decay: 38, noise: 0.25, seed: 5 })));
 // finish "ding": bell-like
 writeFileSync("public/sfx/ding.wav", wav(tone({ seconds: 1.2, freqs: [[880, 0.5], [1760, 0.2], [2640, 0.1]], decay: 3.2, seed: 7, gain: 0.6 })));
-console.log("wrote public/sfx/{tick,clack,ding}.wav");
+// v2: countdown beep, GO, gate clunk, metal clang
+writeFileSync("public/sfx/beep.wav", wav(tone({ seconds: 0.25, freqs: [[660, 0.6], [1320, 0.15]], decay: 9, seed: 11, gain: 0.7 })));
+writeFileSync("public/sfx/go.wav", wav(tone({ seconds: 0.6, freqs: [[990, 0.5], [1980, 0.2], [1485, 0.15]], decay: 4.5, seed: 13, gain: 0.75 })));
+writeFileSync("public/sfx/clunk.wav", wav(tone({ seconds: 0.35, freqs: [[120, 0.7], [180, 0.3]], decay: 14, noise: 0.35, seed: 17, gain: 0.9 })));
+writeFileSync("public/sfx/clang.wav", wav(tone({ seconds: 0.4, freqs: [[1230, 0.4], [2770, 0.25], [4110, 0.12]], decay: 12, noise: 0.08, seed: 19, gain: 0.6 })));
+console.log("wrote public/sfx/{tick,clack,ding,beep,go,clunk,clang}.wav");
