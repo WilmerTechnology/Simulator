@@ -19,6 +19,12 @@ export const EPISODES = {
   E10: { title: "Red & White Derby", countries: C("ID PL AT JP CH DK LV TR"), middle: ["funnel", "densePegs", "sweepers"], theme: "slate", target: 120 },
   E11: { title: "Stripes Showdown", countries: C("DE NL HU BG EE LT GA SL CO TH UA MU"), middle: ["spinners", "slalom", "bumperField", "densePegs", "funnel"], theme: "savanna", target: 120 },
   E12: { title: "Quick Dash II", countries: C("DK NO SE FI IS EE LV LT PL DE"), middle: ["bumperField", "funnel", "spinners"], theme: "snow", target: 60 },
+  E13: { title: "Crosses Cup", countries: C("DK NO SE FI IS CH GB GR GA BW CO TR"), middle: ["openPegs", "sweepers", "slalom", "spinners", "funnel"], theme: "slate", target: 120 },
+  E14: { title: "Sun & Moon", countries: C("JP BD TR VN IN ID US CO NG CI ML GN"), middle: ["bumperField", "densePegs", "spinners"], theme: "meadow", target: 60 },
+  E15: { title: "Central Europe", countries: C("DE AT CH PL HU UA RO BG IT FR NL BE"), middle: ["slalom", "funnel", "bumperField", "sweepers"], theme: "snow", target: 90 },
+  E16: { title: "Ocean to Ocean", countries: C("US CO GB IE IS NO JP ID TH VN IN MU"), middle: ["sweepers", "openPegs", "funnel", "spinners", "slalom", "bumperField"], theme: "classic", target: 120 },
+  E17: { title: "Green Flags", countries: C("NG IE IT IN BD ML GN CI SL GA BW LT"), middle: ["densePegs", "funnel", "slalom"], theme: "sunset", target: 60 },
+  E18: { title: "Grand Final", countries: C("PL LV MU VN HU IN BG AT TH DE LT SE"), middle: ["spinners", "densePegs", "sweepers", "bumperField", "slalom", "funnel"], theme: "alpine", target: 120 },
   E08: { title: "Baltic & Balkans", countries: C("EE LV LT PL UA RO BG HU AT GR TR FI"), middle: ["openPegs", "spinners", "funnel", "bumperField"], theme: "alpine", target: 90 },
 };
 
