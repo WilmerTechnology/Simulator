@@ -15,6 +15,10 @@ export const EPISODES = {
   E05: { title: "Quick Dash", countries: C("ID JP US GB DE FR IT NL SE IE PL UA"), middle: ["sweepers", "slalom", "funnel"], theme: "meadow", target: 60 },
   E06: { title: "Tricolour Cup", countries: C("FR IT IE BE RO ML GN CI NG DE NL HU"), middle: ["spinners", "bumperField", "openPegs", "funnel"], theme: "slate", target: 90 },
   E07: { title: "Asia & Beyond", countries: C("ID JP TH VN BD IN TR GR CH CO US GB"), middle: ["densePegs", "slalom", "sweepers", "funnel", "bumperField"], theme: "meadow", target: 120 },
+  E09: { title: "Island Nations", countries: C("ID JP GB IE IS MU"), middle: ["bumperField", "slalom", "spinners"], theme: "sunset", target: 90 },
+  E10: { title: "Red & White Derby", countries: C("ID PL AT JP CH DK LV TR"), middle: ["funnel", "densePegs", "sweepers"], theme: "slate", target: 120 },
+  E11: { title: "Stripes Showdown", countries: C("DE NL HU BG EE LT GA SL CO TH UA MU"), middle: ["spinners", "slalom", "bumperField", "densePegs", "funnel"], theme: "savanna", target: 120 },
+  E12: { title: "Quick Dash II", countries: C("DK NO SE FI IS EE LV LT PL DE"), middle: ["bumperField", "funnel", "spinners"], theme: "snow", target: 60 },
   E08: { title: "Baltic & Balkans", countries: C("EE LV LT PL UA RO BG HU AT GR TR FI"), middle: ["openPegs", "spinners", "funnel", "bumperField"], theme: "alpine", target: 90 },
 };
 
