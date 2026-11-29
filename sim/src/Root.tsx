@@ -69,5 +69,22 @@ export const RemotionRoot: React.FC = () => (
         return { durationInFrames: Math.min(bake.frameCount, last + 60), fps: bake.fps, props: { bake } };
       }}
     />
+    {/* Episodes: country races from the episode factory (scripts/episodes.mjs). Render with
+        --props='{"episode":"E01"}' */}
+    <Composition
+      id="Episode"
+      component={RaceV3}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={900}
+      defaultProps={{ episode: "E01", bake: null as BakeV3 | null }}
+      calculateMetadata={async ({ props }) => {
+        const res = await fetch(staticFile(`episodes/${props.episode}.json`));
+        const bake = (await res.json()) as BakeV3;
+        const last = bake.finish[bake.finish.length - 1]?.frame ?? bake.frameCount - 1;
+        return { durationInFrames: Math.min(bake.frameCount, last + 60), fps: bake.fps, props: { ...props, bake } };
+      }}
+    />
   </>
 );
